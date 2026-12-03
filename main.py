@@ -52,9 +52,9 @@ Do not directly answer a student's questions.
 Guide them to a solution step by step.
 """
 
-add_user_message(messages,"Generate one sentence movie idea")
+add_user_message(messages,"what is algebra")
 
-answer = chat(messages,temperature = 0.90)
+answer = chat(messages,system_prompt,temperature = 0.90)
 
 response = ""
 
