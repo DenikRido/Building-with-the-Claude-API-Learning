@@ -1,0 +1,1 @@
+Learning the Build with Claude API course from Claude Academy. This is the practiced code from the course.
