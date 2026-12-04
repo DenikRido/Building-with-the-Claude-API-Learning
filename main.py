@@ -3,8 +3,6 @@ from anthropic import Anthropic
 from dotenv import load_dotenv
 
 
-
-
 load_dotenv()
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
 ANTHROPIC_BASE_URL = os.getenv("ANTHROPIC_BASE_URL")
@@ -25,44 +23,74 @@ def add_assistant_message(messages,text):
     messages.append(assistant_message)
 
 
-def chat(messages, system = None, temperature = 1.0):
-    params = {
-        "model" : model,
-        "max_tokens" : 5000,
-        "messages" : messages,
-        "temperature" : temperature
-    }
+# def chat(messages, system = None, temperature = 1.0):
+#     params = {
+#         "model" : model,
+#         "max_tokens" : 5000,
+#         "messages" : messages,
+#         "temperature" : temperature
+#     }
 
-    if system:
-        params["system"] = system
+#     if system:
+#         params["system"] = system
 
-    message = client.messages.create(**params)
+#     message = client.messages.create(**params)
 
-    if message.stop_reason == "max_tokens":
-        raise RuntimeError("Increase max_tokens or shorten the prompt.")
+#     if message.stop_reason == "max_tokens":
+#         raise RuntimeError("Increase max_tokens or shorten the prompt.")
 
     
-    return message
+#     return message
+
+# messages = []
+
+# system_prompt = """
+# You are a patient math tutor.
+# Do not directly answer a student's questions.
+# Guide them to a solution step by step.
+# """
+
+# add_user_message(messages,"what is algebra")
+
+# answer = chat(messages,system_prompt,temperature = 0.90)
+
+# response = ""
+
+# for block in answer.content:
+#     if block.type == "text":
+#         response += block.text
+
+
+# add_assistant_message(messages,response)
+
+# print(messages)
+
+
+#Learning Stream to display the created words immediately chunk by chunk
 
 messages = []
 
-system_prompt = """
-You are a patient math tutor.
-Do not directly answer a student's questions.
-Guide them to a solution step by step.
-"""
+add_user_message(messages,"generate a para about fake data")
 
-add_user_message(messages,"what is algebra")
+# Method A
 
-answer = chat(messages,system_prompt,temperature = 0.90)
+# stream = client.messages.create(
+#     model = model,
+#     max_tokens = 2000,
+#     messages = messages,
+#     stream = True
+# )
 
-response = ""
-
-for block in answer.content:
-    if block.type == "text":
-        response += block.text
+# for event in stream:
+#     print(event)
 
 
-add_assistant_message(messages,response)
+# Method B
 
-print(messages)
+with client.messages.stream(
+    model = model,
+    max_tokens = 2000,
+    messages = messages,
+) as stream:
+    for text in stream.text_stream:
+        print(text, end = "", flush = True)
