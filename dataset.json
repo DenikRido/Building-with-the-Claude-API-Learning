@@ -1,11 +1,11 @@
 [
   {
-    "task": "Create a one-liner Python list comprehension to filter cloud accounts from an IAM policy and return the account IDs."
+    "task": "Write a Python function that takes an integer n and returns the nth Fibonacci number (with F(0)=0, F(1)=1)."
   },
   {
-    "task": "Generate a single-line JSON response listing all available S3 bucket prefixes within a region."
+    "task": "Create a JSON object containing a valid 'person' structure with fields: id (integer), name (string), age (integer between 0-120), and is_active (boolean)."
   },
   {
-    "task": "Write a compact regular expression that extracts the user ID pattern (user:...) from AWS error messages formatted as 'Error code: [0-9]+ User:...'"
+    "task": "Provide a regex pattern that matches any string ending with the word 'xyz', regardless of case."
   }
 ]

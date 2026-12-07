@@ -12,7 +12,7 @@ client = Anthropic(
     base_url= ANTHROPIC_BASE_URL,
 )
 
-model = "Qwen3.5-2B-GGUF"
+model = "Qwen3.5-4B-GGUF"
 
 def add_user_message(messages,text):
     user_message = {"role": "user", "content": text}
