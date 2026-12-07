@@ -12,7 +12,7 @@ client = Anthropic(
     base_url= ANTHROPIC_BASE_URL,
 )
 
-model = "qwen3.5:4b"
+model = "Qwen3.5-2B-GGUF"
 
 def add_user_message(messages,text):
     user_message = {"role": "user", "content": text}
@@ -50,9 +50,9 @@ def add_assistant_message(messages,text):
 # Guide them to a solution step by step.
 # """
 
-# add_user_message(messages,"what is algebra")
+# add_user_message(messages,"what is algebra in 1 sentence just 1 sentence")
 
-# answer = chat(messages,system_prompt,temperature = 0.90)
+# answer = chat(messages,system_prompt)
 
 # response = ""
 
@@ -68,9 +68,9 @@ def add_assistant_message(messages,text):
 
 #Learning Stream to display the created words immediately chunk by chunk
 
-messages = []
+# messages = []
 
-add_user_message(messages,"generate a para about fake data")
+# add_user_message(messages,"generate a para about fake data")
 
 # Method A
 
@@ -87,10 +87,54 @@ add_user_message(messages,"generate a para about fake data")
 
 # Method B
 
-with client.messages.stream(
-    model = model,
-    max_tokens = 2000,
-    messages = messages,
-) as stream:
-    for text in stream.text_stream:
-        print(text, end = "", flush = True)
+# with client.messages.stream(
+#     model = model,
+#     max_tokens = 2000,
+#     messages = messages,
+# ) as stream:
+#     for text in stream.text_stream:
+#         print(text, end = "", flush = True)
+
+# JSON structured data
+
+# import json
+
+def chat(messages, system = None, temperature = 1.0, stop_sequence = []):
+    params = {
+        "model" : model,
+        "max_tokens" : 5000,
+        "messages" : messages,
+        "temperature" : temperature
+    }
+
+    if system:
+        params["system"] = system
+    if stop_sequence:
+        params["stop_sequences"] = stop_sequence
+
+    message = client.messages.create(**params)
+
+    if message.stop_reason == "max_tokens":
+        raise RuntimeError("Increase max_tokens or shorten the prompt.")
+
+    
+    return message.content[0].text
+
+
+# messages = []
+
+# add_user_message(messages,"generate a very short event bridge rule as json")
+
+# add_assistant_message(messages,"'''json")
+
+# response_text = chat(messages, stop_sequence = ["'''"])
+
+# text = ""
+
+# for txt in response_text.content:
+#     if txt.type == "text":
+#         text += txt.text
+
+# clean_json = json.loads(text.strip())
+
+# print(clean_json)

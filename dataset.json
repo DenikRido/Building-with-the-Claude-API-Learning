@@ -1,0 +1,11 @@
+[
+  {
+    "task": "Create a one-liner Python list comprehension to filter cloud accounts from an IAM policy and return the account IDs."
+  },
+  {
+    "task": "Generate a single-line JSON response listing all available S3 bucket prefixes within a region."
+  },
+  {
+    "task": "Write a compact regular expression that extracts the user ID pattern (user:...) from AWS error messages formatted as 'Error code: [0-9]+ User:...'"
+  }
+]
