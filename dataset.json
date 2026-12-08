@@ -1,11 +1,14 @@
 [
   {
-    "task": "Write a Python function that takes an integer n and returns the nth Fibonacci number (with F(0)=0, F(1)=1)."
+    "task": "Write a Python function that calculates the factorial of a given non-negative integer n.",
+    "format": "python"
   },
   {
-    "task": "Create a JSON object containing a valid 'person' structure with fields: id (integer), name (string), age (integer between 0-120), and is_active (boolean)."
+    "task": "Create a JSON object representing a book with properties: title (string), author (string), and page_count (integer).",
+    "format": "json"
   },
   {
-    "task": "Provide a regex pattern that matches any string ending with the word 'xyz', regardless of case."
+    "task": "Find all sequences in a string consisting solely of '1's or '0's using a single regular expression.",
+    "format": "regex"
   }
 ]

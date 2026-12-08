@@ -118,7 +118,10 @@ def chat(messages, system = None, temperature = 1.0, stop_sequence = []):
         raise RuntimeError("Increase max_tokens or shorten the prompt.")
 
     
-    return message.content[0].text
+    text = "".join(block.text for block in message.content if block.type == "text")
+    if not text.strip():
+        raise RuntimeError(f"No text returned (stop reason: {message.stop_reason})")
+    return text
 
 
 # messages = []
