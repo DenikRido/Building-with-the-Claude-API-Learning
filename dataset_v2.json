@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_inputs": {
+      "height": "180",
+      "weight": "75",
+      "goal": "Build muscle mass while cutting fat",
+      "restrictions": "Local grocery store only (no specialty items)"
+    },
+    "solution_criteria": [
+      "Includes exactly 3 meals for one day",
+      "All ingredients are common local grocery staples",
+      "Total estimated calories approximate 2500-2600",
+      "Structure prioritizes protein and complex carbohydrates"
+    ],
+    "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+    "scenario": "Testing ingredient accessibility constraints by using a strict 'local grocery store only' list to ensure the meal plan relies on common, affordable items."
+  },
+  {
+    "prompt_inputs": {
+      "height": "178",
+      "weight": "75",
+      "goal": "Maintain lean muscle mass while supporting high-intensity training for a sprinter.",
+      "restrictions": "Egg allergy, low-sodium (under 400mg/day)"
+    },
+    "solution_criteria": [
+      "Provides exactly one day of meals",
+      "Includes only vegetarian food items",
+      "Excludes all egg products entirely",
+      "Total estimated sodium content is under 400mg"
+    ],
+    "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+    "scenario": "Testing dietary restriction handling by requiring an egg allergy-free, low-sodium menu for a vegetarian athlete."
+  },
+  {
+    "prompt_inputs": {
+      "height": "178",
+      "weight": "82",
+      "goal": "Pre-competition glycogen loading and hydration optimization for a marathon race on Sunday morning",
+      "restrictions": "No dairy products due to lactose intolerance"
+    },
+    "solution_criteria": [
+      "Total daily caloric intake supports glycogen supercompensation (>30 kcal/kg body weight)",
+      "Hydration strategy addresses pre-race fluid needs with 4-5L water recommendation",
+      "All meals are dairy-free to accommodate lactose intolerance restriction",
+      "Meal plan covers exactly one day (breakfast, lunch, dinner, snack) and is concise"
+    ],
+    "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+    "scenario": "Testing nutritional specificity for high-intensity endurance athletes (e.g., a marathon runner) focusing on glycogen loading and hydration needs."
+  }
+]
